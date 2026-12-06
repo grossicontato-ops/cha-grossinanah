@@ -10,8 +10,8 @@
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Chá Revelação — Matheus & Naara" />
   <meta property="og:description" content="Menino ou menina? Vamos descobrir juntos! 24/01/2027 às 13h." />
-  <meta property="og:image" content="https://SEU-SITE/convite.jpg" />
-  <meta property="og:url" content="https://SEU-SITE/" />
+  <meta property="og:image" content="https://grossicontato-ops.github.io/cha-grossinanah/convite.jpg" />
+  <meta property="og:url" content="https://grossicontato-ops.github.io/cha-grossinanah/" />
   <meta name="theme-color" content="#FAF6F0" />
 
   <script src="https://cdn.tailwindcss.com"></script>
@@ -26,6 +26,7 @@
         colors: {
           cream: { 50:'#FDFBF7', 100:'#FAF6F0', 200:'#F3ECE1', 300:'#E6DAC8' },
           caramel: { 400:'#D4AC82', 500:'#C49A6C', 600:'#8F6A3F' },
+          lilac: { 100:'#F5F0FA', 200:'#E9DDF3', 300:'#D8C5EA', 500:'#B89BD3', 600:'#9370B5', 700:'#6E4F8E' },
           brown: { 700:'#5E4838', 800:'#4A382C', 900:'#342720' },
           sage: { 100:'#EEF2ED', 300:'#B5C4B1', 500:'#8FA38A', 600:'#667B61', 700:'#4F6049' },
           gold: { 300:'#E5CA8B', 400:'#D4AF37', 500:'#C5A059', 600:'#8A6A28' }
@@ -157,20 +158,20 @@
           <span class="font-serif text-2xl font-semibold">Menino</span>
           <span class="text-xs uppercase tracking-wider text-sage-700 font-medium">Time Verde Sálvia</span>
         </button>
-        <button id="btn-vote-menina" onclick="castVote('menina')" aria-pressed="false" class="group rounded-2xl p-5 border-2 border-caramel-500/50 bg-cream-200/60 hover:bg-cream-200 hover:border-caramel-600 transition-all flex flex-col items-center gap-2">
-          <div class="w-12 h-12 rounded-full bg-caramel-600 text-white flex items-center justify-center"><i data-lucide="cloud" class="w-6 h-6"></i></div>
+        <button id="btn-vote-menina" onclick="castVote('menina')" aria-pressed="false" class="group rounded-2xl p-5 border-2 border-lilac-300 bg-lilac-100/70 hover:bg-lilac-100 hover:border-lilac-600 transition-all flex flex-col items-center gap-2">
+          <div class="w-12 h-12 rounded-full bg-lilac-600 text-white flex items-center justify-center"><i data-lucide="cloud" class="w-6 h-6"></i></div>
           <span class="font-serif text-2xl font-semibold">Menina</span>
-          <span class="text-xs uppercase tracking-wider text-caramel-600 font-medium">Time Caramelo</span>
+          <span class="text-xs uppercase tracking-wider text-lilac-700 font-medium">Time Lilás</span>
         </button>
       </div>
       <div class="mt-8">
         <div class="flex justify-between text-xs font-semibold mb-2">
           <span class="text-sage-700">Menino: <span id="pct-menino">50%</span> (<span id="count-menino">0</span>)</span>
-          <span class="text-caramel-600">Menina: <span id="pct-menina">50%</span> (<span id="count-menina">0</span>)</span>
+          <span class="text-lilac-700">Menina: <span id="pct-menina">50%</span> (<span id="count-menina">0</span>)</span>
         </div>
         <div class="w-full h-4 bg-cream-200 rounded-full overflow-hidden flex p-0.5 border border-gold-500/20">
           <div id="bar-menino" style="width:50%" class="bg-sage-600 h-full rounded-l-full transition-all duration-700"></div>
-          <div id="bar-menina" style="width:50%" class="bg-caramel-500 h-full rounded-r-full transition-all duration-700"></div>
+          <div id="bar-menina" style="width:50%" class="bg-lilac-500 h-full rounded-r-full transition-all duration-700"></div>
         </div>
         <p id="vote-feedback" class="text-xs text-brown-700 mt-2.5 italic">Clique em uma das opções para registrar seu palpite.</p>
       </div>
@@ -571,8 +572,8 @@
       $('btn-vote-menino').setAttribute('aria-pressed', String(mine === 'menino'));
       $('btn-vote-menina').setAttribute('aria-pressed', String(mine === 'menina'));
       $('btn-vote-menino').classList.toggle('ring-4', mine === 'menino'); $('btn-vote-menino').classList.add('ring-sage-300');
-      $('btn-vote-menina').classList.toggle('ring-4', mine === 'menina'); $('btn-vote-menina').classList.add('ring-caramel-400');
-      $('vote-feedback').textContent = mine ? `Seu palpite: ${mine === 'menino' ? 'Menino (Time Verde Sálvia)' : 'Menina (Time Caramelo)'}. Você pode mudar quando quiser.` : 'Clique em uma das opções para registrar seu palpite.';
+      $('btn-vote-menina').classList.toggle('ring-4', mine === 'menina'); $('btn-vote-menina').classList.add('ring-lilac-300');
+      $('vote-feedback').textContent = mine ? `Seu palpite: ${mine === 'menino' ? 'Menino (Time Verde Sálvia)' : 'Menina (Time Lilás)'}. Você pode mudar quando quiser.` : 'Clique em uma das opções para registrar seu palpite.';
     }
 
     /* ---------- RSVP ---------- */
