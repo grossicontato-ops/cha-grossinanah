@@ -54,6 +54,12 @@
       #admin-rsvp-table td { display:block; padding:.25rem .75rem !important; max-width:none !important; }
       #admin-rsvp-table td[data-label]:not([data-label=""])::before { content:attr(data-label); display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8F6A3F; font-weight:600; }
     }
+    #print-area { display:none; }
+    @media print {
+      body > *:not(#print-area) { display:none !important; }
+      body { background:#fff !important; background-image:none !important; }
+      #print-area { display:block !important; color:#000; background:#fff; padding:12px; font-family:Arial, Helvetica, sans-serif; }
+    }
     :focus-visible { outline:3px solid #667B61; outline-offset:2px; border-radius:8px; }
     input[type=radio]:focus-visible + div { outline:3px solid #667B61; outline-offset:2px; }
     @media (prefers-reduced-motion: reduce) { .animate-float { animation:none; } html { scroll-behavior:auto; } }
@@ -79,6 +85,7 @@
         <a href="#palpite" class="hover:text-gold-600">Palpite</a>
         <a href="#rsvp" class="hover:text-gold-600">Confirmar Presença</a>
         <a href="#presentes" class="hover:text-gold-600">Presentes</a>
+        <a href="#mural" class="hover:text-gold-600">Mural</a>
       </div>
       <div class="flex items-center gap-2">
         <a href="#rsvp" class="hidden sm:inline-flex bg-sage-600 hover:bg-sage-700 text-white text-xs uppercase tracking-wider font-medium px-4 py-2 rounded-full">Confirmar</a>
@@ -88,7 +95,7 @@
       </div>
     </div>
     <div class="md:hidden flex gap-6 overflow-x-auto px-4 pb-2.5 text-xs uppercase tracking-widest font-medium text-brown-700 whitespace-nowrap">
-      <a href="#detalhes" class="py-1">O Evento</a><a href="#palpite" class="py-1">Palpite</a><a href="#rsvp" class="py-1">Confirmar</a><a href="#presentes" class="py-1">Presentes</a>
+      <a href="#detalhes" class="py-1">O Evento</a><a href="#palpite" class="py-1">Palpite</a><a href="#rsvp" class="py-1">Confirmar</a><a href="#presentes" class="py-1">Presentes</a><a href="#mural" class="py-1">Mural</a>
     </div>
   </nav>
 
@@ -170,7 +177,7 @@
       <div class="grid grid-cols-2 gap-4 mt-7">
         <button id="btn-vote-menino" onclick="castVote('menino')" aria-pressed="false" class="group rounded-2xl p-5 border-2 border-sage-500/50 bg-sage-100/50 hover:bg-sage-100 hover:border-sage-600 transition-all flex flex-col items-center gap-2">
           <div class="w-12 h-12 rounded-full bg-sage-600 text-white flex items-center justify-center"><i data-lucide="star" class="w-6 h-6"></i></div>
-          <span class="font-serif text-2xl font-semibold">Domenico</span>
+          <span class="font-serif text-2xl font-semibold">Theodoro</span>
           <span class="text-xs uppercase tracking-wider text-sage-700 font-medium">Time Verde Sálvia</span>
         </button>
         <button id="btn-vote-menina" onclick="castVote('menina')" aria-pressed="false" class="group rounded-2xl p-5 border-2 border-lilac-300 bg-lilac-100/70 hover:bg-lilac-100 hover:border-lilac-600 transition-all flex flex-col items-center gap-2">
@@ -181,7 +188,7 @@
       </div>
       <div class="mt-8">
         <div class="flex justify-between text-xs font-semibold mb-2">
-          <span class="text-sage-700">Domenico: <span id="pct-menino">50%</span> (<span id="count-menino">0</span>)</span>
+          <span class="text-sage-700">Theodoro: <span id="pct-menino">50%</span> (<span id="count-menino">0</span>)</span>
           <span class="text-lilac-700">Louise: <span id="pct-menina">50%</span> (<span id="count-menina">0</span>)</span>
         </div>
         <div class="w-full h-4 bg-cream-200 rounded-full overflow-hidden flex p-0.5 border border-gold-500/20">
@@ -299,6 +306,30 @@
     </div>
   </section>
 
+  <!-- MURAL DE RECADOS -->
+  <section id="mural" class="py-16 px-4 bg-cream-200/45 border-y border-gold-500/15">
+    <div class="max-w-2xl mx-auto">
+      <div class="text-center mb-8">
+        <span class="font-script text-3xl text-caramel-600">Palavras de carinho</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-wide">Mural de Recados</h2>
+        <p class="text-sm text-brown-700 mt-2">Deixe uma mensagem para os papais e para o bebê. Todos os convidados podem ler.</p>
+        <p class="text-xs text-brown-700 mt-1">Enviar de novo substitui o seu recado anterior.</p>
+      </div>
+      <form id="mural-form" onsubmit="handleMuralSubmit(event)" class="bg-cream-50 rounded-3xl p-6 sm:p-8 border border-gold-500/30 shadow-soft space-y-4">
+        <div>
+          <label for="mural-name" class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Seu nome *</label>
+          <input type="text" id="mural-name" required maxlength="60" autocomplete="name" placeholder="Ex: Tia Maria" class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 focus:border-gold-500 text-sm" />
+        </div>
+        <div>
+          <label for="mural-text" class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Seu recado *</label>
+          <textarea id="mural-text" required rows="3" maxlength="300" placeholder="Escreva algo especial..." class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 focus:border-gold-500 text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" id="btn-mural" class="w-full py-3.5 rounded-full bg-sage-600 hover:bg-sage-700 text-white font-semibold text-sm uppercase tracking-wider shadow-md">Publicar no mural</button>
+      </form>
+      <div id="mural-list" class="mt-8 space-y-4"></div>
+    </div>
+  </section>
+
   <footer class="bg-brown-800 text-cream-100 py-12 px-4 text-center">
     <div class="max-w-2xl mx-auto">
       <p class="font-script text-4xl text-gold-300 mb-2">Com amor, Matheus & Naara</p>
@@ -377,7 +408,11 @@
         <div>
           <div class="flex items-center justify-between mb-3">
             <h4 class="font-serif text-xl font-semibold flex items-center gap-2"><i data-lucide="users" class="w-5 h-5 text-sage-600"></i>Respostas (RSVP)</h4>
-            <button onclick="exportCsv()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Baixar CSV</button>
+            <div class="flex flex-wrap gap-2 justify-end">
+              <button onclick="printPortaria()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full bg-sage-600 text-white hover:bg-sage-700">Lista da portaria</button>
+              <button onclick="copyPortaria()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Copiar lista</button>
+              <button onclick="exportCsv()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Baixar CSV</button>
+            </div>
           </div>
           <div class="overflow-x-auto bg-white rounded-2xl border border-cream-300">
             <table class="w-full text-left border-collapse text-xs">
@@ -396,6 +431,8 @@
       </div>
     </div>
   </div>
+
+  <div id="print-area"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -446,6 +483,7 @@
     let unsubs = [];
     let remoteClaimed = {};      // id -> claimed
     let giftsReady = !configured; // em demonstração a lista já vem pronta
+    let muralList = [];
     let confirmedMap = {};       // uid -> {attending, adults, children} (público, sem nomes)
     let votesMap = {};           // uid -> choice
     let rsvpList = [];
@@ -479,7 +517,7 @@
       startCountdown();
       applyRsvpDeadline();
       filterGifts('todos');
-      updateVoteUI();
+      updateVoteUI(); renderMural();
       if (!configured) { $('demo-banner').classList.remove('hidden'); return; }
 
       try {
@@ -517,6 +555,12 @@
         confirmedMap = {}; snap.forEach(d => { confirmedMap[d.id] = d.data(); });
         updateConfirmedCount();
       }, err('confirmados')));
+
+      unsubs.push(onSnapshot(collection(db, 'mural'), (snap) => {
+        muralList = []; snap.forEach(d => muralList.push({ id: d.id, ...d.data() }));
+        muralList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        renderMural();
+      }, err('mural')));
 
       unsubs.push(onSnapshot(collection(db, 'gifts'), (snap) => {
         remoteClaimed = {};
@@ -613,7 +657,7 @@
       $('btn-vote-menina').setAttribute('aria-pressed', String(mine === 'menina'));
       $('btn-vote-menino').classList.toggle('ring-4', mine === 'menino'); $('btn-vote-menino').classList.add('ring-sage-300');
       $('btn-vote-menina').classList.toggle('ring-4', mine === 'menina'); $('btn-vote-menina').classList.add('ring-lilac-300');
-      $('vote-feedback').textContent = mine ? `Seu palpite: ${mine === 'menino' ? 'Domenico (Time Verde Sálvia)' : 'Louise (Time Lilás)'}. Você pode mudar quando quiser.` : 'Clique em uma das opções para registrar seu palpite.';
+      $('vote-feedback').textContent = mine ? `Seu palpite: ${mine === 'menino' ? 'Theodoro (Time Verde Sálvia)' : 'Louise (Time Lilás)'}. Você pode mudar quando quiser.` : 'Clique em uma das opções para registrar seu palpite.';
     }
 
     /* ---------- RSVP ---------- */
@@ -814,7 +858,7 @@
     window.closeAdminModal = () => closeModal('admin-modal');
     function showAdminDashboard() {
       $('admin-login-view').classList.add('hidden'); $('admin-dashboard-view').classList.remove('hidden');
-      $('btn-admin-logout').classList.remove('hidden'); updateAdminDashboard();
+      $('btn-admin-logout').classList.remove('hidden'); updateAdminDashboard(); renderMural();
     }
     window.handleAdminLogin = async function (e) {
       e.preventDefault();
@@ -831,7 +875,7 @@
       await signOut(auth);
       isAdmin = false; rsvpList = []; allReservations = [];
       $('admin-dashboard-view').classList.add('hidden'); $('admin-login-view').classList.remove('hidden');
-      $('btn-admin-logout').classList.add('hidden'); closeAdminModal();
+      $('btn-admin-logout').classList.add('hidden'); closeAdminModal(); renderMural();
     };
 
     function updateAdminDashboard() {
@@ -876,6 +920,74 @@
         if (delRes) { const r = allReservations.find(x => x.id === delRes); if (r && confirm('Remover a reserva de ' + r.name + '?')) await cancelReservation(r); }
       } catch (err) { console.error(err); showToast('Não foi possível concluir a ação.', 'error'); }
     });
+
+    function renderMural() {
+      const box = $('mural-list'); if (!box) return;
+      if (!muralList.length) { box.innerHTML = '<p class="text-center text-sm text-brown-700 italic">Seja o primeiro a deixar um recado!</p>'; return; }
+      const myId = currentUser ? currentUser.uid : 'local';
+      box.innerHTML = muralList.slice(0, 60).map(m => `
+        <div class="bg-cream-50 rounded-2xl p-5 border border-gold-500/25 shadow-soft">
+          <p class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
+          <div class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-cream-200">
+            <span class="font-serif text-lg font-semibold text-brown-800">${escapeHtml(m.name)}</span>
+            ${(isAdmin || m.id === myId) ? `<button data-del-mural="${escapeHtml(m.id)}" class="text-xs font-semibold uppercase tracking-wider text-caramel-600 underline underline-offset-4">${isAdmin && m.id !== myId ? 'Remover' : 'Apagar meu recado'}</button>` : ''}
+          </div>
+        </div>`).join('');
+    }
+    document.addEventListener('click', async (e) => {
+      const id = e.target.closest && e.target.closest('[data-del-mural]')?.dataset.delMural;
+      if (!id || !confirm('Apagar este recado do mural?')) return;
+      try { if (db) await deleteDoc(doc(db, 'mural', id)); else { muralList = muralList.filter(m => m.id !== id); renderMural(); } }
+      catch (err) { console.error(err); showToast('Não foi possível apagar agora.', 'error'); }
+    });
+    window.handleMuralSubmit = async function (e) {
+      e.preventDefault();
+      const name = $('mural-name').value.trim(), text = $('mural-text').value.trim();
+      if (name.length < 2 || !text) { showToast('Preencha seu nome e o recado.', 'error'); return; }
+      const btn = $('btn-mural'); btn.disabled = true;
+      try {
+        if (db && currentUser) await setDoc(doc(db, 'mural', currentUser.uid), { name, text, createdAt: Date.now() });
+        else { muralList = muralList.filter(m => m.id !== 'local'); muralList.unshift({ id: 'local', name, text, createdAt: Date.now() }); renderMural(); }
+        lsSet('guestName', name);
+        $('mural-text').value = '';
+        showToast('Recado publicado no mural! Obrigado!');
+      } catch (err) { console.error(err); showToast('Não foi possível publicar agora.', 'error'); }
+      finally { btn.disabled = false; }
+    };
+
+    function portariaRows() { return rsvpList.filter(r => r.attending === 'sim').sort((a, b) => String(a.name).localeCompare(String(b.name), 'pt-BR')); }
+    window.printPortaria = function () {
+      const rows = portariaRows();
+      if (!rows.length) { showToast('Ainda não há confirmados.', 'error'); return; }
+      let a = 0, c = 0; rows.forEach(r => { a += Number(r.adults || 1); c += Number(r.children || 0); });
+      const td = 'border:1px solid #888;padding:5px;vertical-align:top;';
+      $('print-area').innerHTML = `
+        <h1 style="font-size:18px;margin:0 0 4px">Lista de convidados — Chá Revelação</h1>
+        <p style="margin:0 0 12px;font-size:12px">24/01/2027, 13h00 • Condomínio Recanto das Rosas — Mogi Guaçu/SP • ${a} adultos + ${c} crianças</p>
+        <table style="width:100%;border-collapse:collapse;font-size:12px">
+          <thead><tr style="background:#eee">
+            <th style="${td}width:24px">Nº</th><th style="${td}text-align:left">Responsável</th><th style="${td}text-align:left">Documentos</th><th style="${td}width:36px">Ad.</th><th style="${td}width:36px">Cri.</th><th style="${td}text-align:left">Acompanhantes</th><th style="${td}width:44px">Entrou</th>
+          </tr></thead>
+          <tbody>${rows.map((r, i) => `<tr>
+            <td style="${td}text-align:center">${i + 1}</td>
+            <td style="${td}"><strong>${escapeHtml(r.name)}</strong></td>
+            <td style="${td}white-space:pre-line">${escapeHtml(r.docs || '')}</td>
+            <td style="${td}text-align:center">${Number(r.adults || 1)}</td>
+            <td style="${td}text-align:center">${Number(r.children || 0)}</td>
+            <td style="${td}">${escapeHtml(r.companions || '')}</td>
+            <td style="${td}"></td></tr>`).join('')}</tbody>
+        </table>`;
+      window.print();
+    };
+    window.copyPortaria = async function () {
+      const rows = portariaRows();
+      if (!rows.length) { showToast('Ainda não há confirmados.', 'error'); return; }
+      const txt = 'Lista de convidados - Chá Revelação (24/01/2027, 13h)\n\n' + rows.map((r, i) =>
+        (i + 1) + '. ' + r.name + ' (' + Number(r.adults || 1) + ' ad. + ' + Number(r.children || 0) + ' cri.)' +
+        (r.docs ? '\n   Documentos: ' + String(r.docs).replace(/\n/g, '; ') : '') +
+        (r.companions ? '\n   Acompanhantes: ' + r.companions : '')).join('\n');
+      try { await navigator.clipboard.writeText(txt); showToast('Lista copiada!'); } catch { showToast('Não foi possível copiar.', 'error'); }
+    };
 
     window.copySummary = async function () {
       let a = 0, c = 0; rsvpList.forEach(r => { if (r.attending === 'sim') { a += Number(r.adults || 1); c += Number(r.children || 0); } });
