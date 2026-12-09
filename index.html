@@ -54,12 +54,6 @@
       #admin-rsvp-table td { display:block; padding:.25rem .75rem !important; max-width:none !important; }
       #admin-rsvp-table td[data-label]:not([data-label=""])::before { content:attr(data-label); display:block; font-size:10px; letter-spacing:.08em; text-transform:uppercase; color:#8F6A3F; font-weight:600; }
     }
-    #print-area { display:none; }
-    @media print {
-      body > *:not(#print-area) { display:none !important; }
-      body { background:#fff !important; background-image:none !important; }
-      #print-area { display:block !important; color:#000; background:#fff; padding:12px; font-family:Arial, Helvetica, sans-serif; }
-    }
     :focus-visible { outline:3px solid #667B61; outline-offset:2px; border-radius:8px; }
     input[type=radio]:focus-visible + div { outline:3px solid #667B61; outline-offset:2px; }
     @media (prefers-reduced-motion: reduce) { .animate-float { animation:none; } html { scroll-behavior:auto; } }
@@ -259,11 +253,6 @@
             <input type="text" id="companions-names" maxlength="200" placeholder="Ex: João Silva, Pedro (5 anos)" class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 text-sm" />
           </div>
           <div>
-            <label for="guest-docs" class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Documento de cada adulto (RG ou CPF) *</label>
-            <textarea id="guest-docs" rows="3" maxlength="600" required placeholder="Um por linha. Ex:&#10;Maria Silva - 123.456.789-00&#10;João Silva - 12.345.678-9" class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 text-sm resize-none"></textarea>
-            <p class="text-xs text-brown-700 mt-1.5">Usado apenas para o controle de entrada no evento. Só os anfitriões têm acesso e os dados são apagados após o evento.</p>
-          </div>
-          <div>
             <label for="guest-diet" class="block text-xs uppercase tracking-wider font-semibold mb-1.5">Alergia ou restrição alimentar (opcional)</label>
             <input type="text" id="guest-diet" maxlength="200" placeholder="Ex: não como carne de porco, alergia a amendoim" class="w-full px-4 py-3 rounded-xl bg-cream-100/70 border border-cream-300 text-sm" />
           </div>
@@ -286,7 +275,7 @@
       <div class="text-center max-w-2xl mx-auto mb-8">
         <span class="font-script text-3xl text-caramel-600">Sugestões com carinho</span>
         <h2 class="font-serif text-3xl sm:text-4xl font-semibold uppercase tracking-wide">Lista de Fraldas & Mimos</h2>
-        <p class="text-sm text-brown-700 mt-2 leading-relaxed">Escolha um item para reservar e evitar presentes repetidos.
+        <p class="text-sm text-brown-700 mt-2 leading-relaxed">Nosso foco principal são as <strong>fraldas</strong>! Escolha o tamanho e reserve para não repetirmos.
           <span class="block mt-1 text-caramel-600 font-medium">Prefira cores neutras: branco, bege, creme, verde sálvia ou caramelo.</span></p>
       </div>
 
@@ -298,8 +287,7 @@
       <div class="flex flex-wrap items-center justify-center gap-2 mb-8" role="group" aria-label="Filtrar presentes">
         <button onclick="filterGifts('todos')" data-filter="todos" class="gift-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">Todos</button>
         <button onclick="filterGifts('fraldas')" data-filter="fraldas" class="gift-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">Fraldas</button>
-        <button onclick="filterGifts('higiene')" data-filter="higiene" class="gift-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">Higiene & Banho</button>
-        <button onclick="filterGifts('enxoval')" data-filter="enxoval" class="gift-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">Enxoval & Mimos</button>
+        <button onclick="filterGifts('mimo')" data-filter="mimo" class="gift-filter-btn px-5 py-2 rounded-full text-xs font-semibold uppercase tracking-wider">Mimo livre</button>
       </div>
       <p id="gifts-not-ready" class="hidden text-center text-sm text-brown-700 mb-6">A lista está sendo preparada. Volte em instantes.</p>
       <div id="gifts-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
@@ -408,11 +396,7 @@
         <div>
           <div class="flex items-center justify-between mb-3">
             <h4 class="font-serif text-xl font-semibold flex items-center gap-2"><i data-lucide="users" class="w-5 h-5 text-sage-600"></i>Respostas (RSVP)</h4>
-            <div class="flex flex-wrap gap-2 justify-end">
-              <button onclick="printPortaria()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full bg-sage-600 text-white hover:bg-sage-700">Lista da portaria</button>
-              <button onclick="copyPortaria()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Copiar lista</button>
-              <button onclick="exportCsv()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Baixar CSV</button>
-            </div>
+            <button onclick="exportCsv()" class="text-xs font-semibold uppercase tracking-wider px-4 py-2 rounded-full border border-gold-500/50 hover:bg-cream-200">Baixar CSV</button>
           </div>
           <div class="overflow-x-auto bg-white rounded-2xl border border-cream-300">
             <table class="w-full text-left border-collapse text-xs">
@@ -431,8 +415,6 @@
       </div>
     </div>
   </div>
-
-  <div id="print-area"></div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
@@ -466,16 +448,11 @@
     const configured = FIREBASE_CONFIG.apiKey && !FIREBASE_CONFIG.apiKey.startsWith("COLE");
 
     const INITIAL_GIFTS = [
-      { id:'fralda-p', name:'Fraldas Tamanho P', category:'fraldas', description:'Pacote com 30 a 40 unidades (recém-nascido / até 5 kg)', target:8, icon:'baby' },
-      { id:'fralda-m', name:'Fraldas Tamanho M', category:'fraldas', description:'Pacote econômico (5 a 9,5 kg — o tamanho mais usado!)', target:18, icon:'baby' },
-      { id:'fralda-g', name:'Fraldas Tamanho G', category:'fraldas', description:'Pacote econômico (9 a 12,5 kg)', target:14, icon:'baby' },
-      { id:'lencos', name:'Lenços Umedecidos', category:'higiene', description:'Sem fragrância, suaves para pele sensível', target:15, icon:'sparkles' },
-      { id:'pomada', name:'Pomada para Assaduras', category:'higiene', description:'Prevenção diária (ex: Bepantol Baby, Desitin ou Mustela)', target:8, icon:'heart-handshake' },
-      { id:'sabonete', name:'Sabonete Líquido Neutro', category:'higiene', description:'Glicerina suave da cabeça aos pés', target:6, icon:'droplets' },
-      { id:'cueiros', name:'Kit Cueiros ou Fraldas de Pano', category:'enxoval', description:'Tecido macio 100% algodão em tons neutros', target:6, icon:'layers' },
-      { id:'toalha', name:'Toalha de Banho com Capuz', category:'enxoval', description:'Branco, bege ou verde sálvia', target:4, icon:'sun' },
-      { id:'manta', name:'Manta / Cobertor Leve Neutro', category:'enxoval', description:'Tricô ou algodão em tons creme, caramelo ou sálvia', target:3, icon:'cloud' },
-      { id:'mimo-livre', name:'Mimo Livre / Roupinha Neutra', category:'enxoval', description:'Body, mijão ou vale-presente em cores neutras (P ou M)', target:10, icon:'gift' }
+      { id:'fralda-rn', name:'Fraldas Tamanho RN', category:'fraldas', description:'Pacote recém-nascido. Prefira o pacote econômico.', target:3, icon:'baby' },
+      { id:'fralda-p', name:'Fraldas Tamanho P', category:'fraldas', description:'Pacote tamanho P. Prefira o pacote econômico.', target:10, icon:'baby' },
+      { id:'fralda-m', name:'Fraldas Tamanho M', category:'fraldas', description:'Pacote tamanho M, o mais usado. Prefira o pacote econômico.', target:22, icon:'baby' },
+      { id:'fralda-g', name:'Fraldas Tamanho G', category:'fraldas', description:'Pacote tamanho G. Prefira o pacote econômico.', target:22, icon:'baby' },
+      { id:'mimo-livre', name:'Mimo Livre', category:'mimo', description:'Roupinha, manta, toalha, higiene ou o que o seu coração mandar, de preferência em cores neutras.', target:20, icon:'gift' }
     ];
 
     let app, auth, db;
@@ -593,9 +570,10 @@
       // Só o admin consegue criar o catálogo no banco (uma única vez).
       try {
         const snap = await getDocs(collection(db, 'gifts'));
-        const existing = new Set(); snap.forEach(d => existing.add(d.id));
+        const existing = {}; snap.forEach(d => { existing[d.id] = d.data(); });
         for (const g of INITIAL_GIFTS) {
-          if (!existing.has(g.id)) await setDoc(doc(db, 'gifts', g.id), { name: g.name, category: g.category, target: g.target, claimed: 0 });
+          if (!existing[g.id]) await setDoc(doc(db, 'gifts', g.id), { name: g.name, category: g.category, target: g.target, claimed: 0 });
+          else if (existing[g.id].target !== g.target || existing[g.id].category !== g.category) await setDoc(doc(db, 'gifts', g.id), { name: g.name, category: g.category, target: g.target }, { merge: true });
         }
       } catch (e) { console.error('seed', e); }
     }
@@ -665,7 +643,7 @@
     function applyRsvpDeadline() {
       if (rsvpClosed()) { $('rsvp-form').classList.add('hidden'); $('rsvp-closed').classList.remove('hidden'); }
     }
-    window.toggleCompanionsFields = (on) => { $('companions-section').classList.toggle('hidden', !on); $('guest-docs').required = on; };
+    window.toggleCompanionsFields = (on) => $('companions-section').classList.toggle('hidden', !on);
 
     window.handleRsvpSubmit = async function (e) {
       e.preventDefault();
@@ -677,15 +655,12 @@
       if (name.length < 2) { showToast('Digite seu nome completo.', 'error'); return; }
       if (phoneDigits.length < 10 || phoneDigits.length > 13) { showToast('Digite um telefone válido com DDD.', 'error'); return; }
       const yes = attending === 'sim';
-      const docsText = yes ? $('guest-docs').value.trim() : '';
-      if (yes && docsText.length < 5) { showToast('Informe o RG ou CPF de cada adulto para liberar a entrada.', 'error'); return; }
       const payload = {
         name, phone: phoneDigits, attending,
         adults: yes ? parseInt($('adults-count').value, 10) : 0,
         children: yes ? parseInt($('children-count').value, 10) : 0,
         companions: yes ? $('companions-names').value.trim() : '',
         diet: yes ? $('guest-diet').value.trim() : '',
-        docs: docsText,
         message: $('guest-message').value.trim(),
         ownerUid: currentUser ? currentUser.uid : 'local',
         createdAt: Date.now()
@@ -895,7 +870,7 @@
           <td data-label="Convidado" class="p-3 font-medium">${escapeHtml(r.name)}<span class="block text-brown-700">${escapeHtml(r.phone)}</span></td>
           <td data-label="Status" class="p-3">${r.attending === 'sim' ? '<span class="px-2.5 py-0.5 rounded-full bg-sage-100 text-sage-700 font-semibold">Confirmado</span>' : '<span class="px-2.5 py-0.5 rounded-full bg-cream-200 text-caramel-600 font-semibold">Não vai</span>'}</td>
           <td data-label="Quantidade" class="p-3">${r.attending === 'sim' ? `${Number(r.adults)} ad. / ${Number(r.children)} cri.` : '-'}</td>
-          <td data-label="Acompanhantes / restrições / documentos" class="p-3">${escapeHtml(r.companions || '-')}${r.diet ? `<span class="block text-caramel-600">Restrição: ${escapeHtml(r.diet)}</span>` : ''}${r.docs ? `<span class="block text-brown-700 whitespace-pre-line">Docs: ${escapeHtml(r.docs)}</span>` : ''}</td>
+          <td data-label="Acompanhantes / restrições" class="p-3">${escapeHtml(r.companions || '-')}${r.diet ? `<span class="block text-caramel-600">Restrição: ${escapeHtml(r.diet)}</span>` : ''}</td>
           <td data-label="Recado" class="p-3 italic max-w-xs">${escapeHtml(r.message || '-')}</td>
           <td data-label="" class="p-3"><button data-del-rsvp="${escapeHtml(r.id)}" class="text-caramel-600 underline underline-offset-4 font-semibold">Excluir</button></td>
         </tr>`).join('') : '<tr><td colspan="6" class="p-4 text-center text-brown-700">Nenhuma resposta ainda.</td></tr>';
@@ -925,7 +900,7 @@
       const box = $('mural-list'); if (!box) return;
       if (!muralList.length) { box.innerHTML = '<p class="text-center text-sm text-brown-700 italic">Seja o primeiro a deixar um recado!</p>'; return; }
       const myId = currentUser ? currentUser.uid : 'local';
-      box.innerHTML = muralList.slice(0, 60).map(m => `
+      box.innerHTML = muralList.slice(0, 100).map(m => `
         <div class="bg-cream-50 rounded-2xl p-5 border border-gold-500/25 shadow-soft">
           <p class="text-sm leading-relaxed whitespace-pre-line">${escapeHtml(m.text)}</p>
           <div class="flex items-center justify-between gap-3 mt-3 pt-3 border-t border-cream-200">
@@ -955,40 +930,6 @@
       finally { btn.disabled = false; }
     };
 
-    function portariaRows() { return rsvpList.filter(r => r.attending === 'sim').sort((a, b) => String(a.name).localeCompare(String(b.name), 'pt-BR')); }
-    window.printPortaria = function () {
-      const rows = portariaRows();
-      if (!rows.length) { showToast('Ainda não há confirmados.', 'error'); return; }
-      let a = 0, c = 0; rows.forEach(r => { a += Number(r.adults || 1); c += Number(r.children || 0); });
-      const td = 'border:1px solid #888;padding:5px;vertical-align:top;';
-      $('print-area').innerHTML = `
-        <h1 style="font-size:18px;margin:0 0 4px">Lista de convidados — Chá Revelação</h1>
-        <p style="margin:0 0 12px;font-size:12px">24/01/2027, 13h00 • Rua Margarida de Souza Dias Assi, 140 — Jardim Imperial • ${a} adultos + ${c} crianças</p>
-        <table style="width:100%;border-collapse:collapse;font-size:12px">
-          <thead><tr style="background:#eee">
-            <th style="${td}width:24px">Nº</th><th style="${td}text-align:left">Responsável</th><th style="${td}text-align:left">Documentos</th><th style="${td}width:36px">Ad.</th><th style="${td}width:36px">Cri.</th><th style="${td}text-align:left">Acompanhantes</th><th style="${td}width:44px">Entrou</th>
-          </tr></thead>
-          <tbody>${rows.map((r, i) => `<tr>
-            <td style="${td}text-align:center">${i + 1}</td>
-            <td style="${td}"><strong>${escapeHtml(r.name)}</strong></td>
-            <td style="${td}white-space:pre-line">${escapeHtml(r.docs || '')}</td>
-            <td style="${td}text-align:center">${Number(r.adults || 1)}</td>
-            <td style="${td}text-align:center">${Number(r.children || 0)}</td>
-            <td style="${td}">${escapeHtml(r.companions || '')}</td>
-            <td style="${td}"></td></tr>`).join('')}</tbody>
-        </table>`;
-      window.print();
-    };
-    window.copyPortaria = async function () {
-      const rows = portariaRows();
-      if (!rows.length) { showToast('Ainda não há confirmados.', 'error'); return; }
-      const txt = 'Lista de convidados - Chá Revelação (24/01/2027, 13h)\n\n' + rows.map((r, i) =>
-        (i + 1) + '. ' + r.name + ' (' + Number(r.adults || 1) + ' ad. + ' + Number(r.children || 0) + ' cri.)' +
-        (r.docs ? '\n   Documentos: ' + String(r.docs).replace(/\n/g, '; ') : '') +
-        (r.companions ? '\n   Acompanhantes: ' + r.companions : '')).join('\n');
-      try { await navigator.clipboard.writeText(txt); showToast('Lista copiada!'); } catch { showToast('Não foi possível copiar.', 'error'); }
-    };
-
     window.copySummary = async function () {
       let a = 0, c = 0; rsvpList.forEach(r => { if (r.attending === 'sim') { a += Number(r.adults || 1); c += Number(r.children || 0); } });
       const diets = rsvpList.filter(r => r.attending === 'sim' && r.diet).map(r => '- ' + r.name + ': ' + r.diet);
@@ -998,8 +939,8 @@
 
     window.exportCsv = function () {
       const safe = (v) => { let s = String(v ?? ''); if (/^[=+\-@\t\r]/.test(s)) s = "'" + s; return '"' + s.replace(/"/g, '""') + '"'; };
-      const rows = [['Nome','Telefone','Status','Adultos','Criancas','Acompanhantes','Restricao alimentar','Documentos','Recado','Data']];
-      rsvpList.forEach(r => rows.push([r.name, r.phone, r.attending === 'sim' ? 'Confirmado' : 'Nao vai', r.adults, r.children, r.companions, r.diet, r.docs, r.message, new Date(r.createdAt).toLocaleString('pt-BR')]));
+      const rows = [['Nome','Telefone','Status','Adultos','Criancas','Acompanhantes','Restricao alimentar','Recado','Data']];
+      rsvpList.forEach(r => rows.push([r.name, r.phone, r.attending === 'sim' ? 'Confirmado' : 'Nao vai', r.adults, r.children, r.companions, r.diet, r.message, new Date(r.createdAt).toLocaleString('pt-BR')]));
       const blob = new Blob(['\uFEFF' + rows.map(r => r.map(safe).join(';')).join('\n')], { type: 'text/csv;charset=utf-8' });
       const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = 'confirmacoes-cha-revelacao.csv'; a.click();
       setTimeout(() => URL.revokeObjectURL(a.href), 1000);
